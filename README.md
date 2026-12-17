@@ -100,7 +100,7 @@ pnpm run lint
 
 ### Tests
 
-`pnpm test` builds this package and runs `test/harness.test.mjs`. That harness connects to the server in-process and stubs `fetch`. It does not call Bitrefill, and it does not pay an invoice unless the test calls `pay-invoice` against the stub.
+`pnpm test` builds this package and runs `test/harness.test.mjs` plus `test/e2e.test.mjs`. The first connects in-process. The second spawns `build/index.js` over stdio, which is how a client starts the server, and loads `test/fetch-stub.mjs` so `fetch` never leaves the machine. Neither pays an invoice.
 
 `pnpm run smoke`, `pnpm run test-services`, `pnpm run smoke:inspector` and `pnpm run test:inspector:all-tools` are not scripts in this package.
 
