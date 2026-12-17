@@ -18,11 +18,7 @@ The [Bitrefill eCommerce MCP](https://docs.bitrefill.com/docs/ecommerce-mcp) is 
 
   You'll be redirected to Bitrefill to sign in and authorize access. No API key handling required.
 
-- **API key**. Append your key from [bitrefill.com/account/developers](https://www.bitrefill.com/account/developers):
-
-  ```
-  https://api.bitrefill.com/mcp/YOUR_API_KEY
-  ```
+- **API key**. Send the key from [bitrefill.com/account/developers](https://www.bitrefill.com/account/developers) to `https://api.bitrefill.com/mcp` in the `Authorization: Bearer <api key>` header. `/mcp/<key>` returns 410.
 
 Setup guides per client: [ChatGPT](https://docs.bitrefill.com/docs/use-with-chatgpt), [Claude Desktop](https://docs.bitrefill.com/docs/use-with-claude-chat), [Claude Code](https://docs.bitrefill.com/docs/use-with-claude-code), [Cursor](https://docs.bitrefill.com/docs/use-with-cursor).
 
@@ -102,36 +98,13 @@ pnpm run typecheck
 pnpm run lint
 ```
 
-### Smoke tests (this repo’s MCP only)
+### Tests
 
-Smoke tests always start **this package’s** server (`node build/index.js` after `pnpm run build`). They do **not** open `https://api.bitrefill.com/mcp` or any other remote MCP URL.
+`pnpm test` builds this package and runs `test/harness.test.mjs`. That harness connects to the server in-process and stubs `fetch`. It does not call Bitrefill, and it does not pay an invoice unless the test calls `pay-invoice` against the stub.
 
-**Recommended**: MCP client in-process (stdio to `build/index.js`):
+`pnpm run smoke`, `pnpm run test-services`, `pnpm run smoke:inspector` and `pnpm run test:inspector:all-tools` are not scripts in this package.
 
-```bash
-pnpm run build
-pnpm run smoke
-```
-
-Same as `pnpm run test-services` (alias).
-
-**Optional**: [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector) CLI, still only against **this** server:
-
-```bash
-pnpm run build
-pnpm run smoke:inspector
-```
-
-**All 18 tools** (Inspector CLI, summary lines, dummy ids on purpose):
-
-```bash
-pnpm run test:inspector:all-tools
-```
-
-The Inspector uses **`--tool-arg key=value`** (repeat for multiple keys), not a single JSON blob. For nested data, use JSON in the value, e.g.  
-`--tool-arg 'products=[{"product_id":"x","value":10}]'`.
-
-Interactive UI (local server only):
+Interactive UI (local server only, still no remote MCP):
 
 ```bash
 pnpm run build
