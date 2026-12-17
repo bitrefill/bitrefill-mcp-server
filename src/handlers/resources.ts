@@ -34,7 +34,7 @@ export function registerResourceHandlers(server: McpServer): void {
         'bitrefill://category-slugs',
         {
             title: 'B2B category slugs',
-            description: 'Valid `category` filter values (comma-separated) for GET /products and GET /products/search',
+            description: 'Valid `category` filter values (comma-separated) for GET /products. Search does not take category',
             mimeType: 'application/json',
         },
         async (uri) => ({
