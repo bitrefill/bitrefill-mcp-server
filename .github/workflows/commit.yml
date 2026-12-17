@@ -33,3 +33,7 @@ jobs:
       - name: Lint
         if: always()
         run: pnpm lint:ci --quiet
+
+      - name: Test
+        if: always()
+        run: pnpm test
