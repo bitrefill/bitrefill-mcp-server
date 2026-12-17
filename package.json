@@ -26,7 +26,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --cache --cache-location .cache/eslintcache",
     "lint:ci": "eslint . --cache --cache-location .cache/eslintcache --cache-strategy content",
-    "test": "pnpm run build && node --test test/harness.test.mjs test/e2e.test.mjs",
+    "test": "pnpm run build && node --test test/*.test.mjs",
     "inspector": "pnpm dlx @modelcontextprotocol/inspector node build/index.js"
   },
   "packageManager": "pnpm@10.10.0",
